@@ -61,12 +61,13 @@ button,input,select,textarea{font-family:inherit;font-size:1rem;color:inherit}
 }
 .brand b{background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 .search-wrap{flex:1;max-width:460px;margin-inline:auto;position:relative}
+.search-wrap input#toolSearch{padding-inline-start:42px}
 .search-wrap input{
-  width:100%;padding:10px 42px 10px 14px;border-radius:12px;border:1px solid var(--border);
+  width:100%;padding:10px 14px;padding-inline-start:42px;border-radius:12px;border:1px solid var(--border);
   background:var(--soft);outline:none;transition:.2s;
 }
 .search-wrap input:focus{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 4px rgba(99,102,241,.12)}
-.search-wrap .sicon{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.95rem}
+.search-wrap .sicon{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted);display:flex;pointer-events:none}
 .top-actions{display:flex;gap:8px}
 .icon-btn{
   width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--card);
@@ -275,22 +276,36 @@ html[dir="rtl"] .drawer{transform:translateX(105%)}
   .out{font-size:.95rem}
 }
 
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;margin-inline-end:.4em;flex:none}
+.icon-btn .ic,.ni .ic,.ticon .ic,.brand-badge .ic,.sicon .ic,.star .ic,.btn-icon .ic{margin:0}
+.icon-btn .ic{width:1.2rem;height:1.2rem}
+.brand-badge .ic{width:1.2rem;height:1.2rem;color:#fff}
+.ni .ic{width:1rem;height:1rem}
+.tcard .ticon .ic{width:1.5rem;height:1.5rem}
+.tool-head .ticon .ic{width:1.8rem;height:1.8rem}
+.tcard .star .ic{width:1.05rem;height:1.05rem;color:#f59e0b}
+.tcard .star.on .ic{fill:#f59e0b}
+.group-title .ic,.nav-group h3 .ic{width:1em;height:1em}
+.toast .ic{width:1.1em;height:1.1em}
+.toast.ok .ic{color:#10b981}.toast.err .ic{color:#ef4444}
+.ticon{color:var(--primary)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-3.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.5 3.5L20 15"/><path d="M20 20v-5h-5"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.5-2.5H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol><symbol id="i-mosque" viewBox="0 0 24 24"><path d="M3 21h18M5 21v-7h14v7M12 14c-3 0-4-2.5-4-4 0-2 2.5-3 4-6 1.5 3 4 4 4 6 0 1.5-1 4-4 4zM12 2v2"/></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol><symbol id="i-eraser" viewBox="0 0 24 24"><path d="M7 21h13M5.5 15.5l9-9a2 2 0 0 1 2.8 0l2 2a2 2 0 0 1 0 2.8L11 19H8l-2.500-2.500a2 2 0 0 1 0-1z"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M6 21h12M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v6H4v-6h2a2 2 0 1 0 0-4H4V6h6z"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></symbol><symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></symbol><symbol id="i-door" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9v.01M15 9v.01M9 15v.01M15 15v.01M12 12v.01"/></symbol><symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.5-2 6 0M15 10h3M15 14h3"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M12 8C9 8 7 6.5 7.5 5S11 4 12 8c1-4 3.5-4.500 4.500-3S15 8 12 8z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.500 10h4a1.500 1.500 0 0 1 0 3h-3a1.500 1.500 0 0 0 0 3H15"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 3L8 21M16 3l-2 18"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></symbol><symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.500 2.500 4 2.500 4-2.500 4-2.500M9 9.500v.01M15 9.500v.01"/></symbol><symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 21V11a7 7 0 0 1 14 0v10l-3-2-2 2-2-2-2 2-2-2z"/><path d="M9.500 11v.01M14.500 11v.01"/></symbol><symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c3-6 5-6 8 0s5 6 8 0c1-2 2-3 4-3"/></symbol></defs></svg>
 <div class="topbar">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" title="القائمة">☰</button>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة" title="القائمة"><svg class="ic"><use href="#i-menu"/></svg></button>
   <a class="brand" href="#/" title="الرئيسية">
-    <span class="brand-badge">✦</span>
+    <span class="brand-badge"><svg class="ic"><use href="#i-spark"/></svg></span>
     <span class="bn">النصوص <b>المميز</b></span>
   </a>
   <div class="search-wrap">
-    <span class="sicon">🔍</span>
+    <span class="sicon"><svg class="ic"><use href="#i-search"/></svg></span>
     <input id="toolSearch" type="text" placeholder="ابحث عن أداة… (اضغط /)" autocomplete="off" aria-label="بحث">
   </div>
   <div class="top-actions">
-    <button class="icon-btn" id="historyBtn" title="سجل النسخ" aria-label="سجل النسخ">🕘</button>
-    <button class="icon-btn" id="themeBtn" title="الوضع الليلي" aria-label="تبديل الوضع الليلي">🌙</button>
+    <button class="icon-btn" id="historyBtn" title="سجل النسخ" aria-label="سجل النسخ"><svg class="ic"><use href="#i-clock"/></svg></button>
+    <button class="icon-btn" id="themeBtn" title="الوضع الليلي" aria-label="تبديل الوضع الليلي"><svg class="ic"><use href="#i-moon"/></svg></button>
   </div>
 </div>
 
@@ -313,16 +328,16 @@ html[dir="rtl"] .drawer{transform:translateX(105%)}
       <a href="#/image">نص إلى صورة</a>
     </div>
   </div>
-  <!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener">&#128081; ALAMBRATOR</a></div>
+  <!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:5px"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>ALAMBRATOR</a></div>
 </footer>
 
 <div class="backdrop" id="backdrop"></div>
 <div class="drawer" id="historyDrawer" aria-label="سجل النسخ">
   <header>
-    <strong>🕘 سجل النسخ</strong>
+    <strong><svg class="ic"><use href="#i-clock"/></svg>سجل النسخ</strong>
     <div style="display:flex;gap:6px">
       <button class="btn btn-sm" id="clearHistory">مسح</button>
-      <button class="icon-btn" id="closeHistory" aria-label="إغلاق">✕</button>
+      <button class="icon-btn" id="closeHistory" aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button>
     </div>
   </header>
   <div class="body" id="historyBody"></div>
@@ -342,6 +357,31 @@ var FT = (function () {
     set: function (k, v) { try { localStorage.setItem('ft_' + k, JSON.stringify(v)); } catch (e) { } }
   };
 
+  /* ---------- icons ---------- */
+  var ICON_NAMES = 'menu spark search clock moon sun x warn check copy download link bulb refresh chart laptop palette mosque type pen image target star repeat sliders eraser scale file plus minus puzzle ruler sort door eye lock key dice id bolt phone gift home trash play stop mic volume shuffle coin hash trend crown smile ghost wave'.split(' ');
+  function ico(name) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'ic'); svg.setAttribute('aria-hidden', 'true');
+    var u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    u.setAttribute('href', '#i-' + name);
+    svg.appendChild(u);
+    return svg;
+  }
+  function rich(str) {
+    str = String(str);
+    if (str.indexOf('{{') < 0) return document.createTextNode(str);
+    var f = document.createDocumentFragment(), re = /\{\{([a-z0-9-]+)\}\}/g, last = 0, m;
+    while ((m = re.exec(str))) {
+      if (ICON_NAMES.indexOf(m[1]) < 0) continue;
+      if (m.index > last) f.appendChild(document.createTextNode(str.slice(last, m.index)));
+      f.appendChild(ico(m[1]));
+      last = m.index + m[0].length;
+    }
+    if (last < str.length) f.appendChild(document.createTextNode(str.slice(last)));
+    return f;
+  }
+  function setRich(el, str) { el.textContent = ''; el.appendChild(rich(str)); }
+
   /* ---------- dom helper ---------- */
   function h(tag, attrs) {
     var kids = Array.prototype.slice.call(arguments, 2);
@@ -351,7 +391,7 @@ var FT = (function () {
         var v = attrs[k];
         if (v === null || v === undefined || v === false) return;
         if (k === 'class') el.className = v;
-        else if (k === 'text') el.textContent = v;
+        else if (k === 'text') { el.textContent = ''; el.appendChild(rich(v)); }
         else if (k === 'html') el.innerHTML = v;
         else if (k.indexOf('on') === 0 && typeof v === 'function') el.addEventListener(k.slice(2), v);
         else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
@@ -362,15 +402,15 @@ var FT = (function () {
     }
     kids.forEach(function (k) {
       if (k === null || k === undefined || k === false) return;
-      if (Array.isArray(k)) { k.forEach(function (x) { if (x !== null && x !== undefined && x !== false) el.appendChild(typeof x === 'object' ? x : document.createTextNode(String(x))); }); return; }
-      el.appendChild(typeof k === 'object' ? k : document.createTextNode(String(k)));
+      if (Array.isArray(k)) { k.forEach(function (x) { if (x !== null && x !== undefined && x !== false) el.appendChild(typeof x === 'object' ? x : rich(x)); }); return; }
+      el.appendChild(typeof k === 'object' ? k : rich(k));
     });
     return el;
   }
 
   /* ---------- toast / clipboard / files ---------- */
   function toast(msg, type) {
-    var t = h('div', { class: 'toast ' + (type === 'err' ? 'err' : 'ok') }, (type === 'err' ? '⚠️ ' : '✅ ') + msg);
+    var t = h('div', { class: 'toast ' + (type === 'err' ? 'err' : 'ok') }, ico(type === 'err' ? 'warn' : 'check'), msg);
     $('#toasts').appendChild(t);
     setTimeout(function () { t.style.opacity = '0'; t.style.transform = 'translateY(8px)'; t.style.transition = '.3s'; }, 1700);
     setTimeout(function () { t.remove(); }, 2100);
@@ -503,9 +543,9 @@ var FT = (function () {
         o.label ? ui.label(o.label) : null,
         box,
         h('div', { class: 'out-actions' },
-          h('button', { class: 'btn btn-sm btn-primary', type: 'button', onclick: function () { copyText(box.textContent); } }, '📋 نسخ'),
-          h('button', { class: 'btn btn-sm', type: 'button', onclick: function () { downloadText(box.textContent); } }, '⬇️ تحميل'),
-          h('button', { class: 'btn btn-sm', type: 'button', onclick: function () { shareText(box.textContent); } }, '🔗 مشاركة'),
+          h('button', { class: 'btn btn-sm btn-primary', type: 'button', onclick: function () { copyText(box.textContent); } }, '{{copy}}نسخ'),
+          h('button', { class: 'btn btn-sm', type: 'button', onclick: function () { downloadText(box.textContent); } }, '{{download}}تحميل'),
+          h('button', { class: 'btn btn-sm', type: 'button', onclick: function () { shareText(box.textContent); } }, '{{link}}مشاركة'),
           counter));
       api.el = wrap;
       api.set(o.value || '');
@@ -518,19 +558,19 @@ var FT = (function () {
       });
       return wrap;
     },
-    note: function (text, warn) { return h('div', { class: 'note' + (warn ? ' warn' : '') }, '💡 ' + text); }
+    note: function (text, warn) { return h('div', { class: 'note' + (warn ? ' warn' : '') }, '{{bulb}}' + text); }
   };
 
   /* ---------- tools registry ---------- */
   var TOOLS = [];
   var currentToolId = '';
   var GROUPS = [
-    { id: 'decor', name: 'تزيين وزخرفة', icon: '✨' },
-    { id: 'convert', name: 'تحويل وتنظيف', icon: '🔄' },
-    { id: 'analyze', name: 'تحليل ومقارنة', icon: '📊' },
-    { id: 'dev', name: 'أدوات المبرمجين', icon: '💻' },
-    { id: 'creative', name: 'إبداعية وصوت', icon: '🎨' },
-    { id: 'arabic', name: 'أدوات عربية', icon: '🕌' }
+    { id: 'decor', name: 'تزيين وزخرفة', icon: 'spark' },
+    { id: 'convert', name: 'تحويل وتنظيف', icon: 'refresh' },
+    { id: 'analyze', name: 'تحليل ومقارنة', icon: 'chart' },
+    { id: 'dev', name: 'أدوات المبرمجين', icon: 'laptop' },
+    { id: 'creative', name: 'إبداعية وصوت', icon: 'palette' },
+    { id: 'arabic', name: 'أدوات عربية', icon: 'mosque' }
   ];
   function tool(def) { TOOLS.push(def); return def; }
 
@@ -638,17 +678,17 @@ var FT = (function () {
     { name: 'قلوب', fn: function (t) { return '♥ ' + t + ' ♥'; } },
     { name: 'ورود', fn: function (t) { return '❀ ' + t + ' ❀'; } },
     { name: 'سهام', fn: function (t) { return '➤ ' + t + ' ➤'; } },
-    { name: 'غيوم', fn: function (t) { return '☁️ ' + t + ' ☁️'; } },
-    { name: 'تاج', fn: function (t) { return '👑 ' + t + ' 👑'; } },
+    { name: 'غيوم', fn: function (t) { return '⁓ ' + t + ' ⁓'; } },
+    { name: 'تاج', fn: function (t) { return '♛ ' + t + ' ♛'; } },
     { name: 'مطر', fn: function (t) { return '░▒▓ ' + t + ' ▓▒░'; } },
     { name: 'أقواس عربية', fn: function (t) { return '« ' + t + ' »'; } },
-    { name: 'سيف', fn: function (t) { return '⚔️ ' + t + ' ⚔️'; } },
+    { name: 'سيف', fn: function (t) { return '† ' + t + ' †'; } },
     { name: 'موجة', fn: function (t) { return '≈≈ ' + t + ' ≈≈'; } },
     { name: 'ألماس', fn: function (t) { return '◆ ' + t + ' ◆'; } }
   ];
 
   tool({
-    id: 'fonts', name: 'تنسيق الخطوط', icon: '🔠', group: 'decor',
+    id: 'fonts', name: 'تنسيق الخطوط', icon: 'type', group: 'decor',
     desc: 'اكتب نصك مرة واحدة واختار من ٤٢ شكل خط وزخرفة، ودوس على اللي يعجبك يتنسخ.',
     keywords: 'خط خطوط fonts style شكل',
     render: function (root) {
@@ -667,12 +707,12 @@ var FT = (function () {
         out.set(FONT_STYLES[0].fn(t));
       }
       inp.input.addEventListener('input', refresh);
-      var sample = ui.btn('🔤 جرّب نص إنجليزي', function () {
+      var sample = ui.btn('{{type}}جرّب نص إنجليزي', function () {
         inp.set('Web2App 2026'); refresh();
       }, 'btn-sm');
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '✍️ اكتب النص'), inp.el,
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{pen}}اكتب النص'), inp.el,
         h('div', { class: 'out-actions' }, sample)));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🎨 الأشكال (دوس على أي شكل ينسخ)'), grid));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{palette}}الأشكال (دوس على أي شكل ينسخ)'), grid));
       root.appendChild(h('div', { class: 'panel' }, out.el));
       root.appendChild(ui.note('الأشكال دي حروف يونيكود حقيقية، يعني تشتغل في واتساب وانستجرام وتويتر وفيسبوك. الحروف العربية بتتشكل بالزخارف اللي حواليها، والعلامات اللي فوق وتحت الحروف بتشتغل مع العربي كمان.'));
       refresh();
@@ -683,7 +723,7 @@ var FT = (function () {
      2) مكرر النص
   ========================================================= */
   tool({
-    id: 'repeater', name: 'مكرر النص', icon: '🔁', group: 'convert',
+    id: 'repeater', name: 'مكرر النص', icon: 'repeat', group: 'convert',
     desc: 'كرر نصك من ١ لـ ٥٠٠ مرة، بفواصل وترقيم ومجموعات وعلامات قبل وبعد.',
     keywords: 'تكرار repeat مكرر',
     render: function (root) {
@@ -694,7 +734,7 @@ var FT = (function () {
         label: 'الفاصل', value: 'space', options: [
           { v: 'space', t: 'مسافة' }, { v: 'comma', t: 'فاصلة ,' }, { v: 'dash', t: 'شرطة -' },
           { v: 'newline', t: 'سطر جديد' }, { v: 'none', t: 'بدون فاصل' }, { v: 'pipe', t: 'خط |' },
-          { v: 'dot', t: 'نقطة .' }, { v: 'star', t: 'نجمة ✦' }
+          { v: 'dot', t: 'نقطة .' }, { v: 'star', t: 'نجمة {{spark}}' }
         ]
       });
       var numbering = ui.check({ label: 'ترقيم قبل كل تكرار' });
@@ -708,7 +748,7 @@ var FT = (function () {
       var prefix = ui.input({ label: 'قبل كل تكرار', value: '', placeholder: 'اختياري' });
       var suffix = ui.input({ label: 'بعد كل تكرار', value: '', placeholder: 'اختياري' });
 
-      var SEP = { space: ' ', comma: ', ', dash: ' - ', newline: '\n', none: '', pipe: ' | ', dot: '. ', star: ' ✦ ' };
+      var SEP = { space: ' ', comma: ', ', dash: ' - ', newline: '\n', none: '', pipe: ' | ', dot: '. ', star: ' {{spark}}' };
       function run() {
         var text = ta.get(), n = count.get(), s = SEP[sep.get()];
         var st = parseInt(start.get(), 10); if (isNaN(st)) st = 1;
@@ -739,7 +779,7 @@ var FT = (function () {
       numbering.input.addEventListener('change', run);
       count.input.addEventListener('input', run);
       group.input.addEventListener('input', run);
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '⚙️ الإعدادات'),
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{sliders}}الإعدادات'),
         h('div', { class: 'row' }, ta.el),
         h('div', { class: 'row' }, count.el, group.el, sep.el),
         h('div', { class: 'row' }, numbering.el, numFmt.el, start.el),
@@ -782,21 +822,21 @@ var FT = (function () {
     { name: 'موجة', fn: function (t) { return '≈≈≈≈≈≈≈≈≈≈\n' + t + '\n≈≈≈≈≈≈≈≈≈≈'; } },
     { name: 'ورود', fn: function (t) { return '❀°˖ ' + t + ' ˖°❀'; } },
     { name: 'قلوب', fn: function (t) { return '♡ ' + t + ' ♡'; } },
-    { name: 'سهام', fn: function (t) { return '➤➤ ' + t + ' ⬅⬅'; } },
+    { name: 'سهام', fn: function (t) { return '➤➤ ' + t + ' ◄◄'; } },
     { name: 'مطر', fn: function (t) { return '░▒▓█ ' + t + ' █▓▒░'; } },
     { name: 'قوس مزدوج', fn: function (t) { return '⟪ ' + t + ' ⟫'; } },
     { name: 'كتاب', fn: function (t) { return '❝ ' + t + ' ❞'; } },
-    { name: 'تاج', fn: function (t) { return '👑━━━━━━━━\n  ' + t + '\n━━━━━━━━👑'; } },
-    { name: 'غيوم', fn: function (t) { return '☁️･ﾟ ' + t + ' ﾟ･☁️'; } },
+    { name: 'تاج', fn: function (t) { return '♛━━━━━━━━\n  ' + t + '\n━━━━━━━━♛'; } },
+    { name: 'غيوم', fn: function (t) { return '⁓･ﾟ ' + t + ' ﾟ･⁓'; } },
     { name: 'شرائط', fn: function (t) { return '▚▞▚▞▚ ' + t + ' ▚▞▚▞▚'; } },
     { name: 'ألماس', fn: function (t) { return '◈◆◈ ' + t + ' ◈◆◈'; } },
     { name: 'قمر', fn: function (t) { return '☾ ⋆ ' + t + ' ⋆ ☽'; } },
-    { name: 'شمس', fn: function (t) { return '☀︎ ' + t + ' ☀︎'; } }
+    { name: 'شمس', fn: function (t) { return '☼ ' + t + ' ☼'; } }
   ];
-  var ORNAMENTS = ('﷽ ﷺ ﷻ ۞ ۩ ؞ ﴾ ﴿ ☾ ☽ ★ ☆ ✦ ✧ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰ ❀ ❁ ❃ ❋ ✿ ❊ ❉ ❈ ✾ ✽ ✼ ✻ ✺ ✹ ✸ ✷ ✶ ✵ ✴ ✳ ✲ ✱ ⁂ ⁑ ⁎ ∗ ⋆ • ◦ ○ ● ◉ ◈ ◇ ◆ ❖ ◊ ▫ ▪ ▲ ▼ ◄ ► ◀ ▶ △ ▽ ◁ ▷ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ☙ ❥ ❤ ♥ ❣ ❦ ❧ ✉ ✎ ✏ ✒ ✂ ✓ ✔ ✗ ✘ ☑ ☐ ☒ ☏ ☎ ♪ ♫ ♬ ♩ ∞ ≈ ≠ ≤ ≥ ± ÷ × √ ∑ ∏ ∫ ∂ ∆ Ω π µ § ¶ © ® ™ ° № ٪ ٬ ٫ ؍ ﷼ ₪ € £ ¥ ₽ ♠ ♣ ♦ ⌚ ⌛ ☀ ☁ ☂ ☃ ☄ ☕ ☘ ☝ ☠ ☢ ☣ ☪ ☮ ☯ ☸ ☺ ☻ ♀ ♂ ⚐ ⚑ ⚔ ⚖ ⚗ ⚙ ⚛ ⚜ ⚠ ⚡ ⚰ ⚱ ⛅ ⛎ ⛔ ⛪ ⛲ ⛳ ⛵ ⛺ ⛽ ✈ ✊ ✋ ✌ ✍ ✝ ✡ ❄ ❇ ❌ ❎ ❓ ❔ ❕ ❗ ➤ ➥ ➦ ➧ ➨ ➩ ➪ ➫ ➬ ➭ ➮ ➯ ➱ ➲ ➳ ➴ ➵ ➶ ➷ ➸ ➹ ➺ ➻ ➼ ➽ ➾ ⤴ ⤵ ⤶ ⤷ ⤸ ⤹ ⤺ ⤻ ⤼ ⤽ ⤾ ⤿ ⥀ ⥁ ⥂ ⥃ ⥄ ⥅ ⥆ ⥇ ⥈ ⥉ ⥊ ⥋ ⥌ ⥍ ⥎ ⥏ ⥐ ⥑ ⥒ ⥓ ⥔ ⥕ ⥖ ⥗ ⥘ ⥙ ⥚ ⥛ ⥜ ⥝ ⥞ ⥟ ⥠ ⥡ ⥢ ⥣ ⥤ ⥥ ⥦ ⥧ ⥨ ⥩ ⥪ ⥫ ⥬ ⥭ ⥮ ⥯ ⥰ ⥱ ⥲ ⥳ ⥴ ⥵ ⥶ ⥷ ⥸ ⥹ ⥺ ⥻ ⥼ ⥽ ⥾ ⥿ ⟰ ⟱ ⟲ ⟳ ⟴ ⟵ ⟶ ⟷ ⟸ ⟹ ⟺ ⟻ ⟼ ⟽ ⟾ ⟿ ⬀ ⬁ ⬂ ⬃ ⬄ ⬅ ⬆ ⬇ ⬈ ⬉ ⬊ ⬋ ⬌ ⬍ ⬎ ⬏ ⬐ ⬑ ⬒ ⬓ ⬔ ⬕ ⬖ ⬗ ⬘ ⬙ ⬚ ⬛ ⬜ ⬝ ⬞ ⬟ ⬠ ⬡ ⬢ ⬣ ⬤ ⬥ ⬦ ⬧ ⬨ ⬩ ⬪ ⬫ ⬬ ⬭ ⬮ ⬯ ⬰ ⬱ ⬲ ⬳ ⬴ ⬵ ⬶ ⬷ ⬸ ⬹ ⬺ ⬻ ⬼ ⬽ ⬾ ⬿ ⭀ ⭁ ⭂ ⭃ ⭄ ⭅ ⭆ ⭇ ⭈ ⭉ ⭊ ⭋ ⭌ ⭍ ⭎ ⭏ ⭐ ⭑ ⭒ ⭓ ⭔ ⭕ ⭖ ⭗ ⭘ ⭙ ⭚ ⭛ ⭜ ⭝ ⭞ ⭟ ⭠ ⭡ ⭢ ⭣ ⭤ ⭥ ⭦ ⭧ ⭨ ⭩ ⭪ ⭫ ⭬ ⭭ ⭮ ⭯ ⭰ ⭱ ⭲ ⭳ ⭶ ⭷ ⭸ ⭹ ⭺ ⭻ ⭼ ⭽ ⭾ ⭿ ⮀ ⮁ ⮂ ⮃ ⮄ ⮅ ⮆ ⮇ ⮈ ⮉ ⮊ ⮋ ⮌ ⮍ ⮎ ⮏ ⮐ ⮑ ⮒ ⮓ ⮔ ⮕ ⮘ ⮙ ⮚ ⮛ ⮜ ⮝ ⮞ ⮟ ⮠ ⮡ ⮢ ⮣ ⮤ ⮥ ⮦ ⮧ ⮨ ⮩ ⮪ ⮫ ⮬ ⮭ ⮮ ⮯ ⮰ ⮱ ⮲ ⮳ ⮴ ⮵ ⮶ ⮷ ⮸ ⮹ ⮺ ⮻ ⮼ ⮽ ⮾ ⮿').split(' ');
+  var ORNAMENTS = ('﷽ ﷺ ﷻ ۞ ۩ ؞ ﴾ ﴿ ☾ ☽ ★ ☆ ✦ ✧ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰ ❀ ❁ ❃ ❋ ✿ ❊ ❉ ❈ ✾ ✽ ✼ ✻ ✺ ✹ ✸ ✷ ✶ ✵ ✴ ✳ ✲ ✱ ⁂ ⁑ ⁎ ∗ ⋆ • ◦ ○ ● ◉ ◈ ◇ ◆ ❖ ◊ ▫ ▪ ▲ ▼ ◄ ► ◀ ▶ △ ▽ ◁ ▷ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ☙ ❥ ❤ ♥ ❣ ❦ ❧ ✉ ✎ ✏ ✒ ✂ ✓ ✔ ✗ ✘ ☑ ☐ ☒ ☏ ☎ ♪ ♫ ♬ ♩ ∞ ≈ ≠ ≤ ≥ ± ÷ × √ ∑ ∏ ∫ ∂ ∆ Ω π µ § ¶ © ® ™ ° № ٪ ٬ ٫ ؍ ﷼ ₪ € £ ¥ ₽ ♠ ♣ ♦ ⌚ ⌛ ☀ ☁ ☂ ☃ ☄ ☘ ☝ ☠ ☢ ☣ ☪ ☮ ☯ ☸ ☺ ☻ ♀ ♂ ⚐ ⚑ ⚔ ⚖ ⚗ ⚙ ⚛ ⚜ ⚰ ⚱ ⛎ ✈ ✌ ✍ ✝ ✡ ❄ ❇ ❔ ❕ ➤ ➥ ➦ ➧ ➨ ➩ ➪ ➫ ➬ ➭ ➮ ➯ ➱ ➲ ➳ ➴ ➵ ➶ ➷ ➸ ➹ ➺ ➻ ➼ ➽ ➾ ⤴ ⤵ ⤶ ⤷ ⤸ ⤹ ⤺ ⤻ ⤼ ⤽ ⤾ ⤿ ⥀ ⥁ ⥂ ⥃ ⥄ ⥅ ⥆ ⥇ ⥈ ⥉ ⥊ ⥋ ⥌ ⥍ ⥎ ⥏ ⥐ ⥑ ⥒ ⥓ ⥔ ⥕ ⥖ ⥗ ⥘ ⥙ ⥚ ⥛ ⥜ ⥝ ⥞ ⥟ ⥠ ⥡ ⥢ ⥣ ⥤ ⥥ ⥦ ⥧ ⥨ ⥩ ⥪ ⥫ ⥬ ⥭ ⥮ ⥯ ⥰ ⥱ ⥲ ⥳ ⥴ ⥵ ⥶ ⥷ ⥸ ⥹ ⥺ ⥻ ⥼ ⥽ ⥾ ⥿ ⟰ ⟱ ⟲ ⟳ ⟴ ⟵ ⟶ ⟷ ⟸ ⟹ ⟺ ⟻ ⟼ ⟽ ⟾ ⟿ ⬀ ⬁ ⬂ ⬃ ⬄ ⬈ ⬉ ⬊ ⬋ ⬌ ⬍ ⬎ ⬏ ⬐ ⬑ ⬒ ⬓ ⬔ ⬕ ⬖ ⬗ ⬘ ⬙ ⬚ ⬝ ⬞ ⬟ ⬠ ⬡ ⬢ ⬣ ⬤ ⬥ ⬦ ⬧ ⬨ ⬩ ⬪ ⬫ ⬬ ⬭ ⬮ ⬯ ⬰ ⬱ ⬲ ⬳ ⬴ ⬵ ⬶ ⬷ ⬸ ⬹ ⬺ ⬻ ⬼ ⬽ ⬾ ⬿ ⭀ ⭁ ⭂ ⭃ ⭄ ⭅ ⭆ ⭇ ⭈ ⭉ ⭊ ⭋ ⭌ ⭍ ⭎ ⭏ ⭑ ⭒ ⭓ ⭔ ⭕ ⭖ ⭗ ⭘ ⭙ ⭚ ⭛ ⭜ ⭝ ⭞ ⭟ ⭠ ⭡ ⭢ ⭣ ⭤ ⭥ ⭦ ⭧ ⭨ ⭩ ⭪ ⭫ ⭬ ⭭ ⭮ ⭯ ⭰ ⭱ ⭲ ⭳ ⭶ ⭷ ⭸ ⭹ ⭺ ⭻ ⭼ ⭽ ⭾ ⭿ ⮀ ⮁ ⮂ ⮃ ⮄ ⮅ ⮆ ⮇ ⮈ ⮉ ⮊ ⮋ ⮌ ⮍ ⮎ ⮏ ⮐ ⮑ ⮒ ⮓ ⮔ ⮕ ⮘ ⮙ ⮚ ⮛ ⮜ ⮝ ⮞ ⮟ ⮠ ⮡ ⮢ ⮣ ⮤ ⮥ ⮦ ⮧ ⮨ ⮩ ⮪ ⮫ ⮬ ⮭ ⮮ ⮯ ⮰ ⮱ ⮲ ⮳ ⮴ ⮵ ⮶ ⮷ ⮸ ⮹ ⮺ ⮻ ⮼ ⮽ ⮾ ⮿').split(' ');
 
   tool({
-    id: 'decorator', name: 'مزخرف وإطارات', icon: '🖼️', group: 'decor',
+    id: 'decorator', name: 'مزخرف وإطارات', icon: 'image', group: 'decor',
     desc: 'حط نصك جوه إطار أو زخرفة من ٢٤ شكل، وأضف رموز وزخارف عربية بضغطة.',
     keywords: 'زخرفة إطار برواز frame decorate',
     render: function (root) {
@@ -820,10 +860,10 @@ var FT = (function () {
       }
       ta.input.addEventListener('input', render);
       pad.input.addEventListener('input', render);
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '✍️ النص'), h('div', { class: 'row' }, ta.el)));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🖼️ الإطارات (دوس على أي إطار ينسخ)'), grid));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🎯 النتيجة'), out.el));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🌟 زخارف جاهزة (دوس يضيف في آخر النص)'),
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{pen}}النص'), h('div', { class: 'row' }, ta.el)));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{image}}الإطارات (دوس على أي إطار ينسخ)'), grid));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{target}}النتيجة'), out.el));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{spark}}زخارف جاهزة (دوس يضيف في آخر النص)'),
         ui.syms(ORNAMENTS, function (s) { ta.set(ta.get() + ' ' + s + ' '); render(); })));
       render();
     }
@@ -856,7 +896,7 @@ var FT = (function () {
   }
 
   tool({
-    id: 'emoji', name: 'إيموجي وزخرفة', icon: '😍', group: 'decor',
+    id: 'emoji', name: 'إيموجي وزخرفة', icon: 'smile', group: 'decor',
     desc: 'لوحة إيموجي كاملة + زخرفة نصك بإيموجي بين الكلمات أو الحروف.',
     keywords: 'ايموجي emoji رموز',
     render: function (root) {
@@ -882,11 +922,11 @@ var FT = (function () {
           { v: 'ends', t: 'بداية ونهاية' }, { v: 'random', t: 'عشوائي بين الكلمات' }
         ]
       });
-      var emPick = ui.input({ label: 'الإيموجي المستخدم', value: '✨', dir: 'ltr' });
-      var decorateBtn = ui.btn('✨ زخرف النص', function () { out.set(decorate()); }, 'btn-primary');
+      var emPick = ui.input({ label: 'الإيموجي المستخدم', value: '★', dir: 'ltr' });
+      var decorateBtn = ui.btn('{{spark}}زخرف النص', function () { out.set(decorate()); }, 'btn-primary');
       function decorate() {
         var t = ta.get() || '';
-        var em = emPick.get() || '✨';
+        var em = emPick.get() || '★';
         if (mode.get() === 'words') return t.split(/(\s+)/).map(function (w) { return /^\s+$/.test(w) ? w : w + em; }).join('');
         if (mode.get() === 'letters') return Array.from(t).map(function (c) { return c === ' ' ? c : c + em; }).join('');
         if (mode.get() === 'ends') return em + ' ' + t + ' ' + em;
@@ -895,9 +935,9 @@ var FT = (function () {
           return /^\s+$/.test(w) ? w : w + pool[Math.floor(Math.random() * pool.length)];
         }).join('');
       }
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '✍️ النص'), ta.el, h('div', { class: 'hint', text: 'اضغط على أي إيموجي يتحط مكان المؤشر في النص.' })));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '😀 لوحة الإيموجي'), tabs, grid));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🎨 زخرفة بالإيموجي'),
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{pen}}النص'), ta.el, h('div', { class: 'hint', text: 'اضغط على أي إيموجي يتحط مكان المؤشر في النص.' })));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{smile}} لوحة الإيموجي'), tabs, grid));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{palette}}زخرفة بالإيموجي'),
         h('div', { class: 'row' }, mode.el, emPick.el, h('div', { class: 'col', style: { flex: '0 0 auto' } }, decorateBtn)),
         h('div', { style: { marginTop: '12px' } }, out.el)));
       drawCat();
@@ -925,7 +965,7 @@ var FT = (function () {
   }
 
   tool({
-    id: 'zalgo', name: 'نص مشوّه', icon: '👹', group: 'decor',
+    id: 'zalgo', name: 'نص مشوّه', icon: 'ghost', group: 'decor',
     desc: 'تأثير Zalgo المرعب: حروف متكسرة بعلامات فوق وتحت، بتحكم كامل في الشدة.',
     keywords: 'zalgo مشوه تعطيل glitch مرعب',
     render: function (root) {
@@ -946,7 +986,7 @@ var FT = (function () {
       var st = document.createElement('style');
       st.textContent = '@keyframes jitter{0%{transform:translate(0,0)}25%{transform:translate(-1px,1px)}50%{transform:translate(1px,-1px)}75%{transform:translate(-1px,-1px)}100%{transform:translate(1px,1px)}}';
       document.head.appendChild(st);
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '⚙️ الإعدادات'), h('div', { class: 'row' }, ta.el),
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{sliders}}الإعدادات'), h('div', { class: 'row' }, ta.el),
         h('div', { class: 'row' }, up.el, mid.el, down.el), anim.el));
       root.appendChild(h('div', { class: 'panel' }, wrap));
       root.appendChild(ui.note('كل ما تزود الشدة، النص يبقى أغرب. خليه معتدل عشان يفضل مقروء.', true));
@@ -976,7 +1016,7 @@ var FT = (function () {
   };
 
   tool({
-    id: 'effects', name: 'تأثيرات النص', icon: '🌀', group: 'decor',
+    id: 'effects', name: 'تأثيرات النص', icon: 'wave', group: 'decor',
     desc: 'تسع تأثيرات: نص مقلوب، معكوس، مزدوج، مائل، موجة، هرم، وزيادة التباعد.',
     keywords: 'تأثير مقلوب معكوس effect flip reverse',
     render: function (root) {
@@ -986,7 +1026,7 @@ var FT = (function () {
       var labels = [['flip', 'مقلوب'], ['reverse', 'معكوس'], ['words', 'كلمات معكوسة'], ['double', 'مزدوج'], ['diagonal', 'مائل'], ['wave', 'موجة'], ['pyramid', 'هرم'], ['spaced', 'متباعد'], ['dash', 'بين حروف']];
       var seg = ui.seg(labels.map(function (l) { return { v: l[0], t: l[1] }; }), cur, function (v) { cur = v; run(); });
       var rainbow = h('div', { class: 'preview', style: { display: 'none', marginTop: '12px' } });
-      var rainbowBtn = ui.btn('🌈 معاينة راينبو', function () {
+      var rainbowBtn = ui.btn('{{palette}}معاينة راينبو', function () {
         var t = ta.get() || '';
         rainbow.style.display = 'block';
         rainbow.innerHTML = '';
@@ -998,8 +1038,8 @@ var FT = (function () {
       });
       function run() { out.set(EFFECTS[cur](ta.get())); }
       ta.input.addEventListener('input', run);
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '✍️ النص'), h('div', { class: 'row' }, ta.el)));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🌀 التأثير'), seg, h('div', { style: { marginTop: '12px' } }, out.el), rainbowBtn, rainbow));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{pen}}النص'), h('div', { class: 'row' }, ta.el)));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{wave}}التأثير'), seg, h('div', { style: { marginTop: '12px' } }, out.el), rainbowBtn, rainbow));
       root.appendChild(ui.note('التأثيرات المقلوبة مصممة للحروف اللاتينية. العربي بيتعكس ترتيبه بس شكله مش بيتقلب لأن الحروف مش ليها بديل مقلوب.'));
       run();
     }
@@ -1035,7 +1075,7 @@ var FT = (function () {
   var CASE_LABELS = [['upper', 'ABC كبير'], ['lower', 'abc صغير'], ['title', 'كل كلمة كبيرة'], ['sentence', 'أول الجملة'], ['alt', 'متبادل'], ['invert', 'عكس الحالة'], ['camel', 'camelCase'], ['pascal', 'PascalCase'], ['snake', 'snake_case'], ['kebab', 'kebab-case'], ['constant', 'CONSTANT'], ['dot', 'dot.case']];
 
   tool({
-    id: 'case', name: 'تحويل الحالة', icon: '🔤', group: 'convert',
+    id: 'case', name: 'تحويل الحالة', icon: 'type', group: 'convert',
     desc: '١٢ تحويل للحالة: كبير، صغير، Title، camelCase، snake_case وأكتر.',
     keywords: 'حالة case uppercase lowercase تحويل',
     render: function (root) {
@@ -1045,8 +1085,8 @@ var FT = (function () {
       var seg = ui.seg(CASE_LABELS.map(function (l) { return { v: l[0], t: l[1] }; }), cur, function (v) { cur = v; run(); });
       function run() { out.set(CASE_OPS[cur](ta.get())); }
       ta.input.addEventListener('input', run);
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '✍️ النص'), h('div', { class: 'row' }, ta.el)));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🔤 نوع التحويل'), seg, h('div', { style: { marginTop: '12px' } }, out.el)));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{pen}}النص'), h('div', { class: 'row' }, ta.el)));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{type}}نوع التحويل'), seg, h('div', { style: { marginTop: '12px' } }, out.el)));
       run();
     }
   });
@@ -1077,7 +1117,7 @@ var FT = (function () {
   ];
 
   tool({
-    id: 'cleaner', name: 'منظّف النص', icon: '🧼', group: 'convert',
+    id: 'cleaner', name: 'منظّف النص', icon: 'eraser', group: 'convert',
     desc: '١٨ عملية تنظيف: تشكيل، تطويل، مسافات، تكرارات، وسوم، روابط، ترتيب وخلط.',
     keywords: 'تنظيف حذف ازالة تشكيل clean',
     render: function (root) {
@@ -1098,8 +1138,8 @@ var FT = (function () {
         out.box.dataset.saved = before - s.length;
       }
       ta.input.addEventListener('input', run);
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '✍️ النص'), ta.el));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🧼 العمليات (اختار اللي تحبه)'), wrap,
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{pen}}النص'), ta.el));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{eraser}}العمليات (اختار اللي تحبه)'), wrap,
         h('div', { style: { marginTop: '10px' }, class: 'out-actions' },
           ui.btn('اختيار الكل', function () { Object.keys(boxes).forEach(function (k) { boxes[k].input.checked = true; }); run(); }, 'btn-sm'),
           ui.btn('مسح الاختيارات', function () { Object.keys(boxes).forEach(function (k) { boxes[k].input.checked = false; }); run(); }, 'btn-sm'))));
@@ -1141,7 +1181,7 @@ var FT = (function () {
   }
 
   tool({
-    id: 'stats', name: 'إحصاء النص', icon: '📊', group: 'analyze',
+    id: 'stats', name: 'إحصاء النص', icon: 'chart', group: 'analyze',
     desc: 'عدّاد حي للحروف والكلمات والأسطر، أكتر الكلمات تكراراً، ومدة القراءة.',
     keywords: 'عدد كلمات احصاء تحليل stats count',
     render: function (root) {
@@ -1176,10 +1216,10 @@ var FT = (function () {
         });
       }
       ta.input.addEventListener('input', run);
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '✍️ النص'), ta.el));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '📊 الأرقام'), grid));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🔝 أكتر الكلمات تكراراً'), freqBox));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🔡 أكتر الحروف'), charBox));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{pen}}النص'), ta.el));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{chart}}الأرقام'), grid));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{trend}}أكتر الكلمات تكراراً'), freqBox));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{type}}أكتر الحروف'), charBox));
       run();
     }
   });
@@ -1218,7 +1258,7 @@ var FT = (function () {
   }
 
   tool({
-    id: 'compare', name: 'مقارنة نصين', icon: '⚖️', group: 'analyze',
+    id: 'compare', name: 'مقارنة نصين', icon: 'scale', group: 'analyze',
     desc: 'قارن نسختين من نص وشوف الفروق سطر بسطر بألوان واضحة.',
     keywords: 'مقارنة فرق diff compare',
     render: function (root) {
@@ -1235,14 +1275,14 @@ var FT = (function () {
           diff.appendChild(h('div', { class: r.t, text: (r.t === 'add' ? '+ ' : r.t === 'del' ? '− ' : '  ') + r.v }));
         });
         summary.innerHTML = '';
-        summary.appendChild(h('span', { class: 'counter', text: '➕ ' + add + ' مضاف · ➖ ' + del + ' محذوف · ' + rows.length + ' سطر' }));
-        summary.appendChild(ui.btn('📋 نسخ الفروق', function () {
+        summary.appendChild(h('span', { class: 'counter', text: '{{plus}}' + add + ' مضاف · {{minus}}' + del + ' محذوف · ' + rows.length + ' سطر' }));
+        summary.appendChild(ui.btn('{{copy}}نسخ الفروق', function () {
           copyText(rows.map(function (r) { return (r.t === 'add' ? '+ ' : r.t === 'del' ? '- ' : '  ') + r.v; }).join('\n'));
         }, 'btn-sm'));
       }
       a.input.addEventListener('input', run); b.input.addEventListener('input', run);
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '📄 النصين'), h('div', { class: 'row' }, a.el, b.el)));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🔍 الفروق'), diff, summary));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{file}}النصين'), h('div', { class: 'row' }, a.el, b.el)));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{search}}الفروق'), diff, summary));
       run();
     }
   });
@@ -1251,7 +1291,7 @@ var FT = (function () {
      11) أدوات JSON
   ========================================================= */
   tool({
-    id: 'json', name: 'أدوات JSON', icon: '🧩', group: 'dev',
+    id: 'json', name: 'أدوات JSON', icon: 'puzzle', group: 'dev',
     desc: 'تنسيق وتصغير والتحقق من JSON، ترتيب المفاتيح، وتحويله لسطر مهروب.',
     keywords: 'json تنسيق تحقق format',
     render: function (root) {
@@ -1262,11 +1302,11 @@ var FT = (function () {
       function parse() {
         try {
           var v = JSON.parse(ta.get());
-          status.textContent = '✔ JSON سليم · ' + (Array.isArray(v) ? 'مصفوفة' : typeof v);
+          setRich(status, '{{check}}JSON سليم · ' + (Array.isArray(v) ? 'مصفوفة' : typeof v));
           status.style.color = 'var(--ok)';
           return v;
         } catch (e) {
-          status.textContent = '✖ خطأ: ' + e.message;
+          setRich(status, '{{x}}خطأ: ' + e.message);
           status.style.color = 'var(--danger)';
           return undefined;
         }
@@ -1298,16 +1338,16 @@ var FT = (function () {
       }
       function unescapeStr() {
         try { out.set(JSON.stringify(JSON.parse(JSON.parse(ta.get())), null, 2)); }
-        catch (e) { status.textContent = '✖ مش نص مهروب سليم'; status.style.color = 'var(--danger)'; }
+        catch (e) { setRich(status, '{{x}}مش نص مهروب سليم'); status.style.color = 'var(--danger)'; }
       }
       ta.input.addEventListener('input', parse);
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🧩 JSON'), ta.el, status,
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{puzzle}}JSON'), ta.el, status,
         h('div', { class: 'out-actions', style: { marginTop: '10px' } },
-          ui.btn('✨ تنسيق', fmt, 'btn-primary btn-sm'),
-          ui.btn('📏 تصغير', min, 'btn-sm'),
-          ui.btn('🔤 ترتيب المفاتيح', sortKeys, 'btn-sm'),
-          ui.btn('🚪 تحويل لنص مهروب', escapeStr, 'btn-sm'),
-          ui.btn('🚪 فك النص المهروب', unescapeStr, 'btn-sm'),
+          ui.btn('{{spark}}تنسيق', fmt, 'btn-primary btn-sm'),
+          ui.btn('{{ruler}}تصغير', min, 'btn-sm'),
+          ui.btn('{{type}}ترتيب المفاتيح', sortKeys, 'btn-sm'),
+          ui.btn('{{door}}تحويل لنص مهروب', escapeStr, 'btn-sm'),
+          ui.btn('{{door}}فك النص المهروب', unescapeStr, 'btn-sm'),
           indent.el)));
       root.appendChild(h('div', { class: 'panel' }, out.el));
       parse();
@@ -1363,7 +1403,7 @@ var FT = (function () {
   }
 
   tool({
-    id: 'markdown', name: 'Markdown', icon: '📝', group: 'dev',
+    id: 'markdown', name: 'Markdown', icon: 'pen', group: 'dev',
     desc: 'اكتب Markdown وشوف المعاينة الحية، وانسخ كود HTML الجاهز.',
     keywords: 'markdown معاينة html md',
     render: function (root) {
@@ -1379,8 +1419,8 @@ var FT = (function () {
         out.set(html);
       }
       ta.input.addEventListener('input', run);
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '📝 اكتب Markdown'), ta.el));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '👁️ المعاينة'), prev));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{pen}}اكتب Markdown'), ta.el));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{eye}}المعاينة'), prev));
       root.appendChild(h('div', { class: 'panel' }, out.el));
       run();
     }
@@ -1428,7 +1468,7 @@ var FT = (function () {
     try {
       if (dec) return decodeURIComponent(escape(atob(s.replace(/\s+/g, ''))));
       return btoa(unescape(encodeURIComponent(s)));
-    } catch (e) { return '⚠️ النص مش Base64 صالح'; }
+    } catch (e) { return 'تنبيه: النص مش Base64 صالح'; }
   }
   function toMorse(s) {
     return s.toUpperCase().split('').map(function (c) {
@@ -1450,7 +1490,7 @@ var FT = (function () {
     try {
       var bytes = s.trim().split(/\s+/).map(function (b) { return parseInt(b, 2); });
       return new TextDecoder().decode(new Uint8Array(bytes));
-    } catch (e) { return '⚠️ صيغة ثنائية غير صالحة'; }
+    } catch (e) { return 'تنبيه: صيغة ثنائية غير صالحة'; }
   }
   function toHex(s) {
     return Array.from(new TextEncoder().encode(s)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join(' ');
@@ -1459,7 +1499,7 @@ var FT = (function () {
     try {
       var bytes = s.trim().replace(/0x/g, '').split(/[\s,]+/).map(function (b) { return parseInt(b, 16); });
       return new TextDecoder().decode(new Uint8Array(bytes));
-    } catch (e) { return '⚠️ صيغة سداسية غير صالحة'; }
+    } catch (e) { return 'تنبيه: صيغة سداسية غير صالحة'; }
   }
 
   var CIPHERS = {
@@ -1471,12 +1511,12 @@ var FT = (function () {
     morse: { name: 'مورس', enc: toMorse, dec: fromMorse },
     binary: { name: 'ثنائي', enc: toBinary, dec: fromBinary },
     hex: { name: 'ست عشري', enc: toHex, dec: fromHex },
-    url: { name: 'URL', enc: function (s) { return encodeURIComponent(s); }, dec: function (s) { try { return decodeURIComponent(s); } catch (e) { return '⚠️ مش نص URL صالح'; } } },
+    url: { name: 'URL', enc: function (s) { return encodeURIComponent(s); }, dec: function (s) { try { return decodeURIComponent(s); } catch (e) { return 'تنبيه: مش نص URL صالح'; } } },
     reverse: { name: 'عكس', enc: function (s) { return Array.from(s).reverse().join(''); }, dec: function (s) { return Array.from(s).reverse().join(''); } }
   };
 
   tool({
-    id: 'crypto', name: 'تشفير وفك', icon: '🔐', group: 'dev',
+    id: 'crypto', name: 'تشفير وفك', icon: 'lock', group: 'dev',
     desc: '١٠ طرق تشفير: قيصر، أتباش، Base64، مورس، ثنائي، فيجينير وأكتر.',
     keywords: 'تشفير فك base64 مورس قيصر cipher',
     render: function (root) {
@@ -1503,13 +1543,13 @@ var FT = (function () {
                 h('span', { class: 'sn', text: 'إزاحة ' + sh }), h('span', { class: 'sv', text: val })));
             })(caesar(txt, i, true), i);
           }
-          brute.appendChild(h('h3', {}, '🔎 كل الاحتمالات (دوس للنسخ)'));
+          brute.appendChild(h('h3', {}, '{{search}}كل الاحتمالات (دوس للنسخ)'));
           brute.appendChild(list);
         }
       }
       [ta.input, param.input].forEach(function (x) { x.addEventListener('input', run); });
       [method.input, mode.input].forEach(function (x) { x.addEventListener('change', run); });
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🔐 الإعدادات'),
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{lock}}الإعدادات'),
         h('div', { class: 'row' }, ta.el),
         h('div', { class: 'row' }, method.el, mode.el, param.el)));
       root.appendChild(h('div', { class: 'panel' }, out.el));
@@ -1557,7 +1597,7 @@ var FT = (function () {
   }
 
   tool({
-    id: 'hash', name: 'بصمة وتوليد', icon: '🔑', group: 'dev',
+    id: 'hash', name: 'بصمة وتوليد', icon: 'key', group: 'dev',
     desc: 'SHA-1/256/384/512 لأي نص، توليد UUID، وكلمات سر قوية مع مقياس قوة.',
     keywords: 'hash sha uuid password كلمة سر توليد',
     render: function (root) {
@@ -1577,7 +1617,7 @@ var FT = (function () {
       ta.input.addEventListener('input', hashAll);
 
       var uuidOut = h('div', { class: 'out mono', dir: 'ltr' });
-      var uuidBtn = ui.btn('🎲 توليد UUID', function () {
+      var uuidBtn = ui.btn('{{dice}}توليد UUID', function () {
         var id = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
           var r = randomInt(16), v = c === 'x' ? r : (r & 0x3 | 0x8);
           return v.toString(16);
@@ -1606,15 +1646,15 @@ var FT = (function () {
       [oLower.input, oUpper.input, oDigits.input, oSymbols.input].forEach(function (x) { x.addEventListener('change', gen); });
       len.input.addEventListener('input', gen);
 
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🔒 بصمات SHA'), h('div', { class: 'row' }, ta.el), out.el));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🆔 UUID'), h('div', { class: 'row' }, uuidBtn), h('div', { style: { marginTop: '10px' } }, uuidOut)));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🔑 مولد كلمات السر'),
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{lock}}بصمات SHA'), h('div', { class: 'row' }, ta.el), out.el));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{id}}UUID'), h('div', { class: 'row' }, uuidBtn), h('div', { style: { marginTop: '10px' } }, uuidOut)));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{key}}مولد كلمات السر'),
         h('div', { class: 'row' }, len.el),
         h('div', { class: 'row', style: { marginTop: '8px' } }, oLower.el, oUpper.el, oDigits.el, oSymbols.el),
         h('div', { style: { marginTop: '10px' } }, pwOut, pwMeter, pwLabel,
           h('div', { class: 'out-actions' },
-            ui.btn('🔄 كلمة تانية', gen, 'btn-primary btn-sm'),
-            ui.btn('📋 نسخ', function () { copyText(pwOut.textContent); }, 'btn-sm')))));
+            ui.btn('{{refresh}}كلمة تانية', gen, 'btn-primary btn-sm'),
+            ui.btn('{{copy}}نسخ', function () { copyText(pwOut.textContent); }, 'btn-sm')))));
       root.appendChild(ui.note('كل التوليد بيحصل بجهازك باستخدام crypto عشوائي آمن، ومفيش أي كلمة سر بتتخزن أو بتتبعت لمكان.', true));
       hashAll(); gen();
     }
@@ -1633,7 +1673,7 @@ var FT = (function () {
   ];
 
   tool({
-    id: 'image', name: 'نص إلى صورة', icon: '🖼️', group: 'creative',
+    id: 'image', name: 'نص إلى صورة', icon: 'image', group: 'creative',
     desc: 'حوّل نصك لصورة PNG جاهزة للنشر، بألوان وخلفيات وخطوط تختارها.',
     keywords: 'صورة png تحويل image',
     render: function (root) {
@@ -1643,7 +1683,7 @@ var FT = (function () {
       var color = ui.input({ label: 'لون النص', value: '#ffffff', dir: 'ltr' });
       var bg = ui.select({ label: 'الخلفية', value: '0', options: BG_PRESETS.map(function (p, i) { return { v: String(i), t: p.name }; }) });
       var canvas = h('canvas', { style: { maxWidth: '100%', borderRadius: '12px', display: 'block' } });
-      var dl = ui.btn('⬇️ تحميل الصورة', function () {
+      var dl = ui.btn('{{download}}تحميل الصورة', function () {
         canvas.toBlob(function (blob) {
           var a = h('a', { href: URL.createObjectURL(blob), download: 'text-image.png' });
           document.body.appendChild(a); a.click(); a.remove();
@@ -1686,10 +1726,10 @@ var FT = (function () {
       [size.input, pad.input, color.input, bg.input].forEach(function (x) { x.addEventListener('input', draw); });
       bg.input.addEventListener('change', draw);
       ta.input.addEventListener('input', draw);
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '✍️ النص'), ta.el,
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{pen}}النص'), ta.el,
         h('div', { class: 'row', style: { marginTop: '10px' } }, size.el, pad.el, color.el, bg.el)));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🖼️ المعاينة'), canvas,
-        h('div', { class: 'out-actions' }, dl, ui.btn('📋 نسخ النص', function () { copyText(ta.get()); }, 'btn-sm'))));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{image}}المعاينة'), canvas,
+        h('div', { class: 'out-actions' }, dl, ui.btn('{{copy}}نسخ النص', function () { copyText(ta.get()); }, 'btn-sm'))));
       root.appendChild(ui.note('الصورة بتتصدّر بدقة مضاعفة عشان تبان نضيفة على السوشيال. اختار خلفية "شفاف" لو عايز تحطها فوق صورة تانية.'));
       setTimeout(draw, 60);
     }
@@ -1699,7 +1739,7 @@ var FT = (function () {
      16) نطق النص وتحويل الصوت لنص
   ========================================================= */
   tool({
-    id: 'voice', name: 'نطق وتحويل الصوت', icon: '🎙️', group: 'creative',
+    id: 'voice', name: 'نطق وتحويل الصوت', icon: 'mic', group: 'creative',
     desc: 'خلي الموقع يقرأ نصك بصوت عربي، أو حوّل كلامك لمكتوب.',
     keywords: 'نطق صوت tts تحويل كلام speech',
     render: function (root) {
@@ -1710,17 +1750,17 @@ var FT = (function () {
       var rate = ui.range({ label: 'السرعة', min: 5, max: 20, value: 10 });
       var pitch = ui.range({ label: 'النبرة', min: 0, max: 20, value: 10 });
       var speaking = false;
-      var btn = ui.btn('▶️ تشغيل النطق', function () {
+      var btn = ui.btn('{{play}}تشغيل النطق', function () {
         if (!synth) { toast('المتصفح مش بيدعم النطق', 'err'); return; }
-        if (speaking) { synth.cancel(); speaking = false; btn.textContent = '▶️ تشغيل النطق'; return; }
+        if (speaking) { synth.cancel(); speaking = false; setRich(btn, '{{play}}تشغيل النطق'); return; }
         var u = new SpeechSynthesisUtterance(ta.get() || '');
         var v = voices.filter(function (x) { return x.name === voiceSel.get(); })[0];
         if (v) u.voice = v;
         u.lang = v ? v.lang : 'ar-EG';
         u.rate = rate.get() / 10; u.pitch = pitch.get() / 10;
-        u.onend = function () { speaking = false; btn.textContent = '▶️ تشغيل النطق'; };
-        u.onerror = function () { speaking = false; btn.textContent = '▶️ تشغيل النطق'; };
-        speaking = true; btn.textContent = '⏹️ إيقاف';
+        u.onend = function () { speaking = false; setRich(btn, '{{play}}تشغيل النطق'); };
+        u.onerror = function () { speaking = false; setRich(btn, '{{play}}تشغيل النطق'); };
+        speaking = true; setRich(btn, '{{stop}}إيقاف');
         synth.cancel();
         synth.speak(u);
       }, 'btn-primary');
@@ -1739,7 +1779,7 @@ var FT = (function () {
       if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
 
       var recOut = h('div', { class: 'out', style: { minHeight: '80px' } });
-      var recBtn = ui.btn('🎤 ابدأ التسجيل', function () { startRec(); }, 'btn-primary');
+      var recBtn = ui.btn('{{mic}}ابدأ التسجيل', function () { startRec(); }, 'btn-primary');
       var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
       var rec = null, listening = false;
       function startRec() {
@@ -1755,15 +1795,15 @@ var FT = (function () {
           recOut.textContent = txt;
           if (e.results[e.results.length - 1].isFinal) ta.set(ta.get() + ' ' + txt);
         };
-        rec.onerror = function (e) { listening = false; recBtn.textContent = '🎤 ابدأ التسجيل'; toast('خطأ في التسجيل: ' + e.error, 'err'); };
-        rec.onend = function () { listening = false; recBtn.textContent = '🎤 ابدأ التسجيل'; };
-        rec.start(); listening = true; recBtn.textContent = '⏹️ وقف التسجيل';
+        rec.onerror = function (e) { listening = false; setRich(recBtn, '{{mic}}ابدأ التسجيل'); toast('خطأ في التسجيل: ' + e.error, 'err'); };
+        rec.onend = function () { listening = false; setRich(recBtn, '{{mic}}ابدأ التسجيل'); };
+        rec.start(); listening = true; setRich(recBtn, '{{stop}}وقف التسجيل');
       }
 
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🔊 نطق النص'),
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{volume}}نطق النص'),
         h('div', { class: 'row' }, ta.el),
         h('div', { class: 'row', style: { marginTop: '10px' } }, voiceSel.el, rate.el, pitch.el, h('div', { class: 'col', style: { flex: '0 0 auto' } }, btn))));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🎤 تحويل الكلام لنص'),
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{mic}}تحويل الكلام لنص'),
         h('div', { class: 'row' }, recBtn), h('div', { style: { marginTop: '10px' } }, recOut)));
       root.appendChild(ui.note('النطق والتسجيل بيتحسبوا على المتصفح نفسه. لو مفيش صوت عربي مثبت على الجهاز، المتصفح هيستخدم أقرب صوت متاح.', true));
     }
@@ -1787,7 +1827,7 @@ var FT = (function () {
   var EN_WORDS = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure reprehenderit voluptate velit esse cillum eu fugiat nulla pariatur'.split(' ');
 
   tool({
-    id: 'random', name: 'عشوائيات ولوريم', icon: '🎲', group: 'creative',
+    id: 'random', name: 'عشوائيات ولوريم', icon: 'dice', group: 'creative',
     desc: 'اختار من قائمة، زغرد نرد، ارمي عملة، وولّد نص لوريم عربي أو إنجليزي.',
     keywords: 'عشوائي لوريم نرد عملة random picker',
     render: function (root) {
@@ -1795,33 +1835,33 @@ var FT = (function () {
       var pickOut = h('div', { class: 'out', style: { minHeight: '70px', textAlign: 'center', fontSize: '1.4rem', fontWeight: '800' } });
       pickOut.textContent = '—';
       function items() { return list.get().split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
-      var pick = ui.btn('🎯 اختار عنصر', function () {
+      var pick = ui.btn('{{target}}اختار عنصر', function () {
         var arr = items();
         if (!arr.length) { toast('اكتب عناصر الأول', 'err'); return; }
         pickOut.textContent = arr[Math.floor(Math.random() * arr.length)];
         pushHistory(pickOut.textContent);
       }, 'btn-primary');
-      var shuffle = ui.btn('🔀 خلط القائمة', function () {
+      var shuffle = ui.btn('{{shuffle}}خلط القائمة', function () {
         var arr = items();
         for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
         list.set(arr.join('\n'));
       });
 
       var diceOut = h('div', { class: 'out', style: { minHeight: '70px', textAlign: 'center', fontSize: '2rem' } });
-      diceOut.textContent = '🎲';
-      var dice = ui.btn('🎲 ارمي النرد', function () {
+      setRich(diceOut, '{{dice}}');
+      var dice = ui.btn('{{dice}}ارمي النرد', function () {
         diceOut.textContent = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][Math.floor(Math.random() * 6)] + '  ' + (Math.floor(Math.random() * 6) + 1);
       });
       var coinOut = h('div', { class: 'out', style: { minHeight: '70px', textAlign: 'center', fontSize: '1.2rem', fontWeight: '800' } });
-      coinOut.textContent = '🪙';
-      var coin = ui.btn('🪙 ارمي العملة', function () {
-        coinOut.textContent = Math.random() < 0.5 ? '👑 صورة' : '✍️ كتابة';
+      setRich(coinOut, '{{coin}}');
+      var coin = ui.btn('{{coin}}ارمي العملة', function () {
+        setRich(coinOut, Math.random() < 0.5 ? '{{crown}}صورة' : '{{pen}}كتابة');
       });
       var minIn = ui.input({ label: 'من', type: 'number', value: '1', dir: 'ltr' });
       var maxIn = ui.input({ label: 'إلى', type: 'number', value: '100', dir: 'ltr' });
       var numOut = h('div', { class: 'out', style: { minHeight: '70px', textAlign: 'center', fontSize: '1.4rem', fontWeight: '800' } });
       numOut.textContent = '—';
-      var numBtn = ui.btn('🔢 رقم عشوائي', function () {
+      var numBtn = ui.btn('{{hash}}رقم عشوائي', function () {
         var a = parseInt(minIn.get(), 10), b = parseInt(maxIn.get(), 10);
         if (isNaN(a) || isNaN(b)) { toast('أرقام غير صحيحة', 'err'); return; }
         if (a > b) { var t = a; a = b; b = t; }
@@ -1849,16 +1889,16 @@ var FT = (function () {
       loremCount.input.addEventListener('input', genLorem);
       loremLang.input.addEventListener('change', genLorem);
 
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🎯 اختيار من قائمة'), h('div', { class: 'row' }, list.el),
-        h('div', { class: 'out-actions' }, pick, shuffle, ui.btn('📋 نسخ النتيجة', function () { copyText(pickOut.textContent); }, 'btn-sm')),
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{target}}اختيار من قائمة'), h('div', { class: 'row' }, list.el),
+        h('div', { class: 'out-actions' }, pick, shuffle, ui.btn('{{copy}}نسخ النتيجة', function () { copyText(pickOut.textContent); }, 'btn-sm')),
         h('div', { style: { marginTop: '10px' } }, pickOut)));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🎲 نرد وعملة وأرقام'),
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{dice}}نرد وعملة وأرقام'),
         h('div', { class: 'row' }, h('div', { class: 'col' }, dice), h('div', { class: 'col' }, coin)),
         h('div', { class: 'row', style: { marginTop: '10px' } }, diceOut, coinOut),
         h('div', { class: 'row', style: { marginTop: '10px' } }, minIn.el, maxIn.el, h('div', { class: 'col', style: { flex: '0 0 auto' } }, numBtn)),
         h('div', { style: { marginTop: '10px' } }, numOut)));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '📄 مولّد لوريم'),
-        h('div', { class: 'row' }, loremLang.el, loremCount.el, h('div', { class: 'col', style: { flex: '0 0 auto' } }, ui.btn('✨ توليد', genLorem, 'btn-primary'))),
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{file}}مولّد لوريم'),
+        h('div', { class: 'row' }, loremLang.el, loremCount.el, h('div', { class: 'col', style: { flex: '0 0 auto' } }, ui.btn('{{spark}}توليد', genLorem, 'btn-primary'))),
         h('div', { style: { marginTop: '10px' } }, loremOut.el)));
       genLorem();
     }
@@ -1913,7 +1953,7 @@ var FT = (function () {
   }
 
   tool({
-    id: 'arabic', name: 'أدوات عربية', icon: '🕌', group: 'arabic',
+    id: 'arabic', name: 'أدوات عربية', icon: 'mosque', group: 'arabic',
     desc: 'تفقيط الأرقام بالكلمات، تحويل الأرقام العربية والهندية، وتنظيف الهمزات.',
     keywords: 'تفقيط ارقام هندية همزات عربي',
     render: function (root) {
@@ -1951,9 +1991,9 @@ var FT = (function () {
       }
       hamzaTa.input.addEventListener('input', runHamza);
 
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '🔢 تفقيط الأرقام'), h('div', { class: 'row' }, numIn.el, cur.el), h('div', { style: { marginTop: '10px' } }, tOut.el)));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{hash}}تفقيط الأرقام'), h('div', { class: 'row' }, numIn.el, cur.el), h('div', { style: { marginTop: '10px' } }, tOut.el)));
       root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '٠١٢ تحويل الأرقام'), h('div', { class: 'row' }, digIn.el), h('div', { style: { marginTop: '10px' } }, digOut)));
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '✍️ تنظيف الهمزات والتشكيل'), hamzaTa.el, h('div', { style: { marginTop: '10px' } }, hamzaOut.el)));
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{pen}}تنظيف الهمزات والتشكيل'), hamzaTa.el, h('div', { style: { marginTop: '10px' } }, hamzaOut.el)));
       runTafqeet(); runDig(); runHamza();
     }
   });
@@ -1962,7 +2002,7 @@ var FT = (function () {
      19) بحث واستبدال
   ========================================================= */
   tool({
-    id: 'find', name: 'بحث واستبدال', icon: '🔎', group: 'convert',
+    id: 'find', name: 'بحث واستبدال', icon: 'search', group: 'convert',
     desc: 'ابحث عن كلمة أو نمط (Regex) واستبدله، مع عدّاد لكل التطابقات.',
     keywords: 'بحث استبدال replace regex',
     render: function (root) {
@@ -1978,7 +2018,7 @@ var FT = (function () {
         if (!q) return null;
         var src = useRegex.get() ? q : q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         try { return new RegExp(src, g ? 'g' : '' + (caseSens.get() ? '' : 'i')); }
-        catch (e) { countEl.textContent = '✖ Regex غير صالح: ' + e.message; return null; }
+        catch (e) { setRich(countEl, '{{x}}Regex غير صالح: ' + e.message); return null; }
       }
       function runCount() {
         var re = buildRe(true);
@@ -2000,12 +2040,12 @@ var FT = (function () {
       ta.input.addEventListener('input', runCount);
       find.input.addEventListener('input', runCount);
       [useRegex.input, caseSens.input].forEach(function (x) { x.addEventListener('change', runCount); });
-      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '✍️ النص'), ta.el,
+      root.appendChild(h('div', { class: 'panel' }, h('h3', {}, '{{pen}}النص'), ta.el,
         h('div', { class: 'row', style: { marginTop: '10px' } }, find.el, repl.el),
         h('div', { class: 'row', style: { marginTop: '8px' } }, useRegex.el, caseSens.el),
         h('div', { class: 'out-actions', style: { marginTop: '10px' } },
-          ui.btn('🔁 استبدال الكل', doReplace, 'btn-primary btn-sm'),
-          ui.btn('📋 نسخ النتيجة', function () { copyText(out.get()); }, 'btn-sm')), countEl));
+          ui.btn('{{repeat}}استبدال الكل', doReplace, 'btn-primary btn-sm'),
+          ui.btn('{{copy}}نسخ النتيجة', function () { copyText(out.get()); }, 'btn-sm')), countEl));
       root.appendChild(h('div', { class: 'panel' }, out.el));
       runCount();
     }
@@ -2025,10 +2065,10 @@ var FT = (function () {
       LS.set('favs', f);
       star.classList.toggle('on');
       toast(i >= 0 ? 'اتشالت من المفضلة' : 'اتضافت للمفضلة');
-    } }, isFav ? '⭐' : '☆');
+    } }, ico('star'));
     return h('div', { class: 'tcard', onclick: function () { location.hash = '#/' + t.id; } },
       star,
-      h('div', { class: 'ticon' }, t.icon),
+      h('div', { class: 'ticon' }, ico(t.icon)),
       h('h4', {}, t.name),
       h('p', {}, t.desc),
       h('span', { class: 'go' }, 'افتح الأداة ←'));
@@ -2044,13 +2084,13 @@ var FT = (function () {
       h('h1', {}, 'كل أدوات النصوص في ', h('span', {}, 'مكان واحد')),
       h('p', {}, 'تنسيق وتزيين وتنظيف وتحليل وتشفير — ' + TOOLS.length + ' أداة عربية سريعة، كلها بتشتغل جوه متصفحك من غير تسجيل ولا انتظار.'),
       h('div', { class: 'hero-chips' },
-        h('span', { class: 'chip' }, '⚡ ' + TOOLS.length + ' أداة'),
-        h('span', { class: 'chip' }, '🔒 مفيش نص بيتبعت لأي سيرفر'),
-        h('span', { class: 'chip' }, '📱 يشتغل على الموبايل'),
-        h('span', { class: 'chip' }, '🆓 مجاني بالكامل')),
+        h('span', { class: 'chip' }, '{{bolt}}' + TOOLS.length + ' أداة'),
+        h('span', { class: 'chip' }, '{{lock}}مفيش نص بيتبعت لأي سيرفر'),
+        h('span', { class: 'chip' }, '{{phone}}يشتغل على الموبايل'),
+        h('span', { class: 'chip' }, '{{gift}}مجاني بالكامل')),
       h('div', { class: 'hero-cta' },
-        h('button', { class: 'btn btn-ghost', onclick: function () { location.hash = '#/fonts'; } }, '✨ ابدأ بتنسيق الخطوط'),
-        h('button', { class: 'btn btn-ghost', onclick: function () { document.getElementById('toolSearch').focus(); } }, '🔍 دوّر على أداة'))));
+        h('button', { class: 'btn btn-ghost', onclick: function () { location.hash = '#/fonts'; } }, '{{spark}}ابدأ بتنسيق الخطوط'),
+        h('button', { class: 'btn btn-ghost', onclick: function () { document.getElementById('toolSearch').focus(); } }, '{{search}}دوّر على أداة'))));
 
     if (!list.length) {
       main.appendChild(h('div', { class: 'panel' }, h('h3', {}, 'مفيش نتايج'), h('p', { class: 'hint' }, 'جرّب كلمة تانية زي "تشفير" أو "إحصاء" أو "زخرفة".')));
@@ -2060,7 +2100,7 @@ var FT = (function () {
     if (!q && favs.length) {
       var favTools = TOOLS.filter(function (t) { return favs.indexOf(t.id) >= 0; });
       if (favTools.length) {
-        main.appendChild(h('div', { class: 'group-title' }, h('span', {}, '⭐ المفضلة'), h('span', { class: 'line' })));
+        main.appendChild(h('div', { class: 'group-title' }, h('span', {}, '{{star}}المفضلة'), h('span', { class: 'line' })));
         var fg = h('div', { class: 'grid' });
         favTools.forEach(function (t) { fg.appendChild(toolCard(t)); });
         main.appendChild(fg);
@@ -2069,7 +2109,7 @@ var FT = (function () {
     GROUPS.forEach(function (g) {
       var items = list.filter(function (t) { return t.group === g.id; });
       if (!items.length) return;
-      main.appendChild(h('div', { class: 'group-title' }, h('span', {}, g.icon + ' ' + g.name), h('span', { class: 'line' })));
+      main.appendChild(h('div', { class: 'group-title' }, h('span', {}, '{{' + g.icon + '}} ' + g.name), h('span', { class: 'line' })));
       var grid = h('div', { class: 'grid' });
       items.forEach(function (t) { grid.appendChild(toolCard(t)); });
       main.appendChild(grid);
@@ -2082,15 +2122,15 @@ var FT = (function () {
     sb.innerHTML = '';
     sb.appendChild(h('div', { class: 'nav-group' },
       h('div', { class: 'nav-link' + (currentToolId ? '' : ' active'), onclick: function () { location.hash = '#/'; } },
-        h('span', { class: 'ni' }, '🏠'), 'الرئيسية')));
+        h('span', { class: 'ni' }, '{{home}}'), 'الرئيسية')));
     GROUPS.forEach(function (g) {
       var items = TOOLS.filter(function (t) { return t.group === g.id; });
       if (!items.length) return;
-      var grp = h('div', { class: 'nav-group' }, h('h3', {}, g.icon + ' ' + g.name));
+      var grp = h('div', { class: 'nav-group' }, h('h3', {}, '{{' + g.icon + '}} ' + g.name));
       items.forEach(function (t) {
         grp.appendChild(h('div', {
           class: 'nav-link' + (currentToolId === t.id ? ' active' : ''), onclick: function () { location.hash = '#/' + t.id; }
-        }, h('span', { class: 'ni' }, t.icon), t.name));
+        }, h('span', { class: 'ni' }, ico(t.icon)), t.name));
       });
       sb.appendChild(grp);
     });
@@ -2111,7 +2151,7 @@ var FT = (function () {
     currentToolId = t ? t.id : '';
     if (t) {
       main.appendChild(h('div', { class: 'tool-head' },
-        h('div', { class: 'ticon' }, t.icon),
+        h('div', { class: 'ticon' }, ico(t.icon)),
         h('div', {}, h('h2', {}, t.name), h('p', {}, t.desc)),
         h('div', { style: { marginInlineStart: 'auto' } },
           ui.btn('← كل الأدوات', function () { location.hash = '#/'; }, 'btn-sm'))));
@@ -2145,8 +2185,8 @@ var FT = (function () {
         h('div', { class: 'meta' }, h('span', {}, new Date(item.ts).toLocaleString('ar-EG')), h('span', {}, item.tool || '')),
         h('div', { class: 'txt', text: item.t }),
         h('div', { class: 'acts' },
-          ui.btn('📋 نسخ', function () { copyText(item.t, true); toast('اتنسخ'); }, 'btn-sm'),
-          ui.btn('🗑️', function () { var l = LS.get('history', []); l.splice(i, 1); LS.set('history', l); renderHistory(); }, 'btn-sm'))));
+          ui.btn('{{copy}}نسخ', function () { copyText(item.t, true); toast('اتنسخ'); }, 'btn-sm'),
+          ui.btn('{{trash}}', function () { var l = LS.get('history', []); l.splice(i, 1); LS.set('history', l); renderHistory(); }, 'btn-sm'))));
     });
   }
 
@@ -2154,7 +2194,7 @@ var FT = (function () {
     document.documentElement.setAttribute('data-theme', mode);
     LS.set('theme', mode);
     var b = $('#themeBtn');
-    if (b) b.textContent = mode === 'dark' ? '☀️' : '🌙';
+    if (b) setRich(b, mode === 'dark' ? '{{sun}}' : '{{moon}}');
   }
 
   function init() {
